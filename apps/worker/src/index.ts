@@ -1,6 +1,12 @@
-import { generateRoomCode, isValidRoomCode, normalizeRoomCode } from "@alias/shared";
+import {
+  generateRoomCode,
+  isValidRoomCode,
+  normalizeRoomCode,
+  type WordDifficulty,
+  type WordLanguage,
+} from "@alias/shared";
 import { AliasRoom, type Env } from "./room.js";
-import { getWordCounts } from "./words.js";
+import { fetchWordBatch, getWordCounts } from "./words.js";
 
 export { AliasRoom };
 
@@ -68,6 +74,61 @@ export default {
     if (pathname === "/api/health" && request.method === "GET") {
       const words = await getWordCounts(env.DB);
       return jsonResponse({ ok: true, words, timestamp: new Date().toISOString() }, request, env);
+    }
+
+    // Fetch a batch of words for Local Pass-and-Play mode
+    if (pathname === "/api/words" && (request.method === "GET" || request.method === "POST")) {
+      let lang: WordLanguage = "ru";
+      let difficulty: WordDifficulty = "all";
+      let count = 150;
+      const excludeIds = new Set<number>();
+
+      if (request.method === "POST") {
+        let body: {
+          lang?: string;
+          difficulty?: string;
+          count?: number;
+          excludeIds?: unknown;
+        } = {};
+        try {
+          body = (await request.json()) as typeof body;
+        } catch {
+          body = {};
+        }
+        if (body.lang === "en" || body.lang === "ru") lang = body.lang;
+        if (
+          body.difficulty === "all" ||
+          body.difficulty === "easy" ||
+          body.difficulty === "medium" ||
+          body.difficulty === "hard"
+        ) {
+          difficulty = body.difficulty;
+        }
+        if (typeof body.count === "number" && Number.isFinite(body.count)) {
+          count = Math.max(10, Math.min(200, Math.round(body.count)));
+        }
+        if (Array.isArray(body.excludeIds)) {
+          for (const id of body.excludeIds.slice(0, 5000)) {
+            if (typeof id === "number" && Number.isFinite(id)) {
+              excludeIds.add(Math.round(id));
+            }
+          }
+        }
+      } else {
+        const qLang = url.searchParams.get("lang");
+        const qDiff = url.searchParams.get("difficulty");
+        const qCount = Number(url.searchParams.get("count"));
+        if (qLang === "en" || qLang === "ru") lang = qLang;
+        if (qDiff === "all" || qDiff === "easy" || qDiff === "medium" || qDiff === "hard") {
+          difficulty = qDiff;
+        }
+        if (Number.isFinite(qCount) && qCount > 0) {
+          count = Math.max(10, Math.min(200, Math.round(qCount)));
+        }
+      }
+
+      const result = await fetchWordBatch(env.DB, lang, difficulty, excludeIds, count);
+      return jsonResponse(result, request, env);
     }
 
     // Create a new room and initialize its Durable Object

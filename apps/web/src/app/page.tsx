@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BookOpen, Plus, Users, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, Plus, Smartphone, Users, Zap } from "lucide-react";
 import {
   MAX_NAME_LENGTH,
   isValidRoomCode,
@@ -83,12 +84,12 @@ export default function HomePage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-center gap-8">
       {/* Hero */}
-      <div className="text-center space-y-3 pt-4">
+      <div className="text-center space-y-2 pt-2">
         <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-1 text-xs font-semibold text-indigo-200">
           <Users className="h-3.5 w-3.5" />
           {t.tagline}
         </div>
-        <h1 className="bg-gradient-to-br from-white via-slate-100 to-indigo-300 bg-clip-text text-5xl font-black tracking-tight text-transparent sm:text-6xl">
+        <h1 className="inline-block bg-gradient-to-br from-white via-slate-100 to-indigo-300 bg-clip-text pb-2 text-5xl font-black leading-[1.15] tracking-tight text-transparent sm:text-6xl">
           {t.appName}
         </h1>
         <p className="mx-auto max-w-xl text-sm text-slate-300 sm:text-base">
@@ -165,6 +166,24 @@ export default function HomePage() {
             {error}
           </p>
         )}
+
+        <div className="border-t border-white/10 pt-4">
+          <Link
+            href="/local"
+            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-left transition hover:bg-amber-500/20"
+          >
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300">
+                <Smartphone className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-sm font-bold text-white">{t.localModeButton}</p>
+                <p className="text-xs text-amber-200/80">{t.localModeSubtitle}</p>
+              </div>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-amber-300" />
+          </Link>
+        </div>
       </div>
 
       {/* Rules strip */}

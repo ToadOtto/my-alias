@@ -333,7 +333,7 @@ export function LobbyView({ state, send }: LobbyViewProps) {
             <div>
               <span className="text-sm font-medium text-slate-200">{t.skipPenalty}</span>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                {([-1, 0] as const).map((val) => (
+                {([0, -1] as const).map((val) => (
                   <button
                     key={val}
                     type="button"

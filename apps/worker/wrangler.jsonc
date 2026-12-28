@@ -1,37 +1,39 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "alias-worker",
-  "main": "src/index.ts",
-  "compatibility_date": "2026-01-01",
-  "observability": {
-    "enabled": true,
-    "traces": {
-      "enabled": true
-    }
-  },
-  "durable_objects": {
-    "bindings": [
-      {
-        "name": "ALIAS_ROOMS",
-        "class_name": "AliasRoom"
-      }
-    ]
-  },
-  "migrations": [
-    {
-      "tag": "v1",
-      "new_sqlite_classes": ["AliasRoom"]
-    }
-  ],
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "alias-words",
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "migrations"
-    }
-  ],
-  "vars": {
-    "ALLOWED_ORIGINS": "http://localhost:3000,http://127.0.0.1:3000"
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "alias-worker",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-01-01",
+	"observability": {
+		"enabled": true,
+		"traces": {
+			"enabled": true
+		}
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "ALIAS_ROOMS",
+				"class_name": "AliasRoom"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"AliasRoom"
+			]
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "alias-words",
+			"database_id": "3cc24e1b-584b-4fbd-9fd1-ba67adb1212f",
+			"migrations_dir": "migrations"
+		}
+	],
+	"vars": {
+		"ALLOWED_ORIGINS": "https://my-alias-zhabaotto.vercel.app,https://web-phi-nine-yxb3phvayx.vercel.app,https://*.vercel.app,http://localhost:3000,http://127.0.0.1:3000"
+	}
 }

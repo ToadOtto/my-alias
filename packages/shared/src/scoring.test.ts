@@ -42,6 +42,10 @@ function makePlayer(id: string, teamId: string, isHost = false): Player {
 }
 
 describe("clampSettings", () => {
+  it("defaults skipPenalty to 0", () => {
+    expect(DEFAULT_SETTINGS.skipPenalty).toBe(0);
+  });
+
   it("clamps duration and target score within allowed bounds", () => {
     const res = clampSettings(DEFAULT_SETTINGS, {
       turnDurationSec: 999,

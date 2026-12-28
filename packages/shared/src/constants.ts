@@ -20,7 +20,7 @@ export const ROOM_CODE_LENGTH = 4;
 export const DEFAULT_SETTINGS: RoomSettings = {
   turnDurationSec: DEFAULT_TURN_DURATION,
   targetScore: DEFAULT_TARGET_SCORE,
-  skipPenalty: -1,
+  skipPenalty: 0,
   wordLanguage: "ru",
   difficulty: "all",
 };
