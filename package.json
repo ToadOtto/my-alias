@@ -1,0 +1,33 @@
+{
+  "name": "my-alias",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online multiplayer Alias game (up to 8 players, teams, RU/EN) hosted on Vercel and Cloudflare Workers + Durable Objects + D1",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n worker,web -c cyan,magenta \"npm run dev:worker\" \"npm run dev:web\"",
+    "dev:worker": "npm -w apps/worker run dev",
+    "dev:web": "npm -w apps/web run dev",
+    "build": "npm -w packages/shared run build && npm -w apps/worker run check && npm -w apps/web run build",
+    "build:shared": "npm -w packages/shared run build",
+    "build:worker": "npm -w apps/worker run check",
+    "build:web": "npm -w apps/web run build",
+    "test": "vitest run",
+    "words:build": "node scripts/words/build-words.mjs",
+    "words:batches": "node scripts/words/build-words.mjs --from-local",
+    "words:seed:local": "node scripts/words/seed-d1.mjs --local",
+    "words:seed:remote": "node scripts/words/seed-d1.mjs --remote",
+    "deploy:worker": "npm -w apps/worker run deploy"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
