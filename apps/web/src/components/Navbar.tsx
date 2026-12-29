@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Volume2, VolumeX, Sparkles } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { isSoundMuted, setSoundMuted } from "@/lib/sound";
 
@@ -25,12 +25,10 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-normal tracking-wide text-zinc-50 transition hover:opacity-85"
+          aria-label={t.appName}
+          className="flex items-center font-normal text-zinc-50 transition hover:opacity-80"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/20 bg-white/[0.06] text-zinc-100">
-            <Sparkles className="h-4 w-4 text-zinc-100" />
-          </span>
-          <span className="text-2xl leading-none">{t.appName}</span>
+          <span className="text-4xl leading-none tracking-tight">A</span>
         </Link>
 
         <div className="flex items-center gap-2">

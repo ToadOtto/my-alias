@@ -3,16 +3,15 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BookOpen, Plus, Smartphone, Users, Zap } from "lucide-react";
+import { ArrowRight, Plus, Smartphone } from "lucide-react";
 import {
   MAX_NAME_LENGTH,
   isValidRoomCode,
   normalizeRoomCode,
   sanitizeDisplayName,
-  type WordCounts,
 } from "@alias/shared";
 import { useI18n } from "@/i18n";
-import { createRoom, fetchHealth } from "@/lib/api";
+import { createRoom } from "@/lib/api";
 
 const NAME_STORAGE_KEY = "alias_player_name";
 
@@ -23,7 +22,6 @@ export default function HomePage() {
   const [joinCode, setJoinCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
-  const [wordCounts, setWordCounts] = useState<WordCounts | null>(null);
 
   useEffect(() => {
     try {
@@ -32,9 +30,6 @@ export default function HomePage() {
     } catch {
       // ignore
     }
-    fetchHealth().then((res) => {
-      if (res?.words) setWordCounts(res.words);
-    });
   }, []);
 
   const persistName = (clean: string) => {
@@ -84,30 +79,18 @@ export default function HomePage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-center gap-8">
       {/* Hero */}
-      <div className="space-y-3 pt-2 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-1 text-xs font-normal uppercase tracking-[0.14em] text-zinc-300">
-          <Users className="h-3.5 w-3.5 text-zinc-300" />
-          {t.tagline}
+      <div className="pt-4 text-center">
+        <div
+          className="inline-block px-10 py-3"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(8,8,9,0.88) 0%, rgba(8,8,9,0.56) 54%, rgba(8,8,9,0) 80%)",
+          }}
+        >
+          <h1 className="block text-7xl font-normal leading-none tracking-tight text-zinc-50 [text-shadow:0_2px_28px_rgba(0,0,0,0.95)] sm:text-8xl md:text-9xl">
+            {t.appName}
+          </h1>
         </div>
-        <h1 className="block pb-1 text-6xl font-normal leading-[1.08] tracking-tight text-zinc-50 sm:text-7xl">
-          {t.appName}
-        </h1>
-        <p className="mx-auto max-w-xl text-base text-zinc-400 sm:text-lg">
-          {t.homeSubtitle}
-        </p>
-
-        {wordCounts && (wordCounts.ru > 0 || wordCounts.en > 0) && (
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-sm font-normal text-zinc-300">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-zinc-300">
-              <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
-              RU: {wordCounts.ru.toLocaleString()} {t.wordsCountUnit}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-zinc-300">
-              <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
-              EN: {wordCounts.en.toLocaleString()} {t.wordsCountUnit}
-            </span>
-          </div>
-        )}
       </div>
 
       {/* Main Card */}
@@ -189,7 +172,7 @@ export default function HomePage() {
       {/* Rules strip */}
       <div className="w-full rounded-3xl border border-white/10 bg-[#0d0d0f]/75 p-5 backdrop-blur-md">
         <h2 className="mb-3 flex items-center gap-2 text-sm font-normal uppercase tracking-[0.16em] text-zinc-300">
-          <Zap className="h-4 w-4 text-zinc-300" />
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-zinc-200" />
           {t.rulesTitle}
         </h2>
         <div className="grid gap-2.5 sm:grid-cols-2">
