@@ -508,11 +508,11 @@ export default function LocalPage() {
   return (
     <div className="space-y-4">
       {/* Top bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-slate-400 transition hover:text-white"
+            className="inline-flex items-center gap-1.5 text-zinc-400 transition hover:text-zinc-100"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t.backHome}
@@ -521,22 +521,22 @@ export default function LocalPage() {
             <button
               type="button"
               onClick={() => send({ type: "play_again" })}
-              className="text-slate-400 underline-offset-2 transition hover:text-amber-300 hover:underline"
+              className="text-zinc-400 underline-offset-2 transition hover:text-zinc-100 hover:underline"
             >
               {t.localEditSetup}
             </button>
           )}
         </div>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 font-semibold text-amber-200">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3 py-1 text-xs font-normal tracking-wide text-zinc-200">
           <Smartphone className="h-3.5 w-3.5" />
           {t.localBadge}
         </span>
       </div>
 
       {usingFallbackWords && phase !== "lobby" && (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-3 text-xs text-amber-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+        <div className="flex items-start gap-2.5 rounded-2xl border border-white/20 bg-white/[0.05] p-3 text-sm text-zinc-300 backdrop-blur-md">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-zinc-300" />
           <span>{t.localOfflineDeckNote}</span>
         </div>
       )}
@@ -560,8 +560,8 @@ export default function LocalPage() {
       ) : phase === "ready" ? (
         <div className="space-y-4">
           {explainer && (
-            <div className="mx-auto flex max-w-2xl items-center justify-center gap-2 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-200">
-              <Smartphone className="h-4 w-4 shrink-0" />
+            <div className="mx-auto flex max-w-2xl items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/[0.08] px-4 py-2.5 text-base font-normal text-zinc-200 backdrop-blur-md">
+              <Smartphone className="h-4 w-4 shrink-0 text-zinc-200" />
               <span>
                 {t.localPassDeviceLabel}:{" "}
                 <span className="text-white">{explainer.name}</span>

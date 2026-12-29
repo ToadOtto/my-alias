@@ -32,23 +32,23 @@ export function VictoryView({ state, send }: VictoryViewProps) {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div
-        className={`rounded-3xl border p-8 text-center shadow-2xl ${winnerPalette.bgClass} ${winnerPalette.borderClass}`}
+        className={`rounded-3xl border border-white/20 bg-[#0d0d0f]/90 p-8 text-center shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-md`}
       >
-        <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-400/20 text-amber-300">
+        <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] text-zinc-100">
           <Trophy className="h-9 w-9" />
         </div>
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-300">
+        <p className="text-xs font-normal uppercase tracking-[0.22em] text-zinc-400">
           {t.victoryTitle}
         </p>
-        <h2 className={`mt-1 text-4xl font-black ${winnerPalette.textClass}`}>
+        <h2 className={`mt-1 text-5xl font-normal ${winnerPalette.textClass}`}>
           {winner?.name}
         </h2>
-        <p className="mt-2 text-2xl font-extrabold tabular-nums text-white">
+        <p className="mt-2 text-3xl font-normal tabular-nums text-white">
           {winner?.score} {t.pointsShort}
         </p>
       </div>
 
-      <div className="space-y-3 rounded-3xl border border-white/10 bg-slate-900/80 p-5">
+      <div className="space-y-3 rounded-3xl border border-white/[0.12] bg-[#0d0d0f]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-md">
         {sortedTeams.map((team, index) => {
           const palette = TEAM_PALETTE[team.colorIndex % TEAM_PALETTE.length];
           const totalWords = team.totalScored + team.totalSkipped;
@@ -58,22 +58,22 @@ export function VictoryView({ state, send }: VictoryViewProps) {
           return (
             <div
               key={team.id}
-              className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-slate-950/50 p-4 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-black/45 p-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 text-sm font-black text-white">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-base font-normal text-zinc-100">
                   #{index + 1}
                 </span>
                 <div>
-                  <p className={`font-bold ${palette.textClass}`}>{team.name}</p>
-                  <p className="text-xs text-slate-400">
+                  <p className={`text-xl font-normal ${palette.textClass}`}>{team.name}</p>
+                  <p className="text-sm text-zinc-400">
                     {t.statTurns}: {team.turnsPlayed} · {t.statGuessed}:{" "}
                     {team.totalScored} · {t.statSkipped}: {team.totalSkipped} ·{" "}
                     {t.statAccuracy}: {accuracy}%
                   </p>
                 </div>
               </div>
-              <span className="text-2xl font-black tabular-nums text-white">
+              <span className="text-3xl font-normal tabular-nums text-white">
                 {team.score}
               </span>
             </div>
@@ -85,13 +85,13 @@ export function VictoryView({ state, send }: VictoryViewProps) {
             <button
               type="button"
               onClick={() => send({ type: "play_again" })}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-600 py-3.5 text-base font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-100 py-3.5 text-lg font-normal tracking-wide text-zinc-950 transition hover:bg-white"
             >
               <RotateCcw className="h-5 w-5" />
               {t.playAgain}
             </button>
           ) : (
-            <p className="text-center text-sm text-slate-400">{t.waitingHostRematch}</p>
+            <p className="text-center text-base text-zinc-400">{t.waitingHostRematch}</p>
           )}
         </div>
       </div>

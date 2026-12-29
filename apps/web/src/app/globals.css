@@ -7,15 +7,69 @@
 }
 
 body {
-  @apply bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/40 selection:text-white;
-  background-image:
-    radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14), transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.1), transparent 38%),
-    radial-gradient(circle at 50% 90%, rgba(244, 63, 94, 0.08), transparent 42%);
+  @apply antialiased selection:bg-white/25 selection:text-white;
+  background-color: #080809;
+  color: #f4f4f5;
+  font-family: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
   min-height: 100vh;
 }
 
-/* Custom crisp range slider */
+@keyframes aliasWordDrift {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.alias-word-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-name: aliasWordDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alias-word-track {
+    animation: none;
+  }
+}
+
+/* Monochrome range slider */
 input[type="range"] {
-  accent-color: #6366f1;
+  accent-color: #f4f4f5;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: #f4f4f5;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f4f4f5;
+  border: 1px solid rgba(0, 0, 0, 0.5);
 }

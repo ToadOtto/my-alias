@@ -8,7 +8,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+        sans: ["var(--font-instrument-serif)", "Georgia", "Times New Roman", "serif"],
+        serif: ["var(--font-instrument-serif)", "Georgia", "Times New Roman", "serif"],
+        mono: ["var(--font-instrument-serif)", "Georgia", "Times New Roman", "serif"],
       },
       animation: {
         "pop-in": "popIn 160ms ease-out",

@@ -63,17 +63,17 @@ export function LobbyView({ state, send }: LobbyViewProps) {
   return (
     <div className="space-y-6">
       {/* Room header */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-xl backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-3xl border border-white/[0.12] bg-[#0d0d0f]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
+          <p className="text-xs font-normal uppercase tracking-[0.18em] text-zinc-400">
             {t.roomCode}
           </p>
           <div className="mt-1 flex items-center gap-3">
-            <span className="font-mono text-4xl font-black tracking-[0.2em] text-white">
+            <span className="text-5xl font-normal tracking-[0.22em] text-zinc-50">
               {state.code}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-200">
-              <Users className="h-3.5 w-3.5 text-indigo-400" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-sm font-normal text-zinc-200">
+              <Users className="h-3.5 w-3.5 text-zinc-300" />
               {state.players.length} / {MAX_PLAYERS}
             </span>
           </div>
@@ -82,24 +82,24 @@ export function LobbyView({ state, send }: LobbyViewProps) {
         <button
           type="button"
           onClick={copyInvite}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl border border-indigo-400/40 bg-indigo-500/20 px-4 py-3 text-sm font-semibold text-indigo-100 transition hover:bg-indigo-500/30"
+          className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/[0.07] px-4 py-3 text-base font-normal text-zinc-100 transition hover:border-white/35 hover:bg-white/[0.14]"
         >
-          {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
+          {copied ? <Check className="h-4 w-4 text-zinc-100" /> : <Copy className="h-4 w-4" />}
           {copied ? t.copied : t.copyLink}
         </button>
       </div>
 
       {/* Warnings */}
       {state.usingFallbackWords && (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-3.5 text-xs text-amber-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+        <div className="flex items-start gap-2.5 rounded-2xl border border-white/20 bg-white/[0.05] p-3.5 text-sm text-zinc-300 backdrop-blur-md">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-zinc-300" />
           <span>{t.fallbackWordsWarning}</span>
         </div>
       )}
 
       {state.hasSinglePlayerTeamWarning && (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-indigo-400/30 bg-indigo-500/10 p-3.5 text-xs text-indigo-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-indigo-300" />
+        <div className="flex items-start gap-2.5 rounded-2xl border border-white/15 bg-white/[0.04] p-3.5 text-sm text-zinc-300 backdrop-blur-md">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-zinc-300" />
           <span>{t.singlePlayerWarning}</span>
         </div>
       )}
@@ -108,15 +108,15 @@ export function LobbyView({ state, send }: LobbyViewProps) {
         {/* Teams column */}
         <section className="space-y-4 lg:col-span-3">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-              <Users className="h-5 w-5 text-indigo-400" />
+            <h2 className="flex items-center gap-2 text-2xl font-normal text-zinc-50">
+              <Users className="h-5 w-5 text-zinc-300" />
               {t.teamsTitle}
             </h2>
             {isHost && state.teams.length < MAX_TEAMS && (
               <button
                 type="button"
                 onClick={() => send({ type: "add_team" })}
-                className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
+                className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-white/[0.05] px-3 py-1.5 text-sm font-normal text-zinc-200 transition hover:bg-white/[0.12]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 {t.addTeam}
@@ -133,10 +133,10 @@ export function LobbyView({ state, send }: LobbyViewProps) {
               return (
                 <div
                   key={team.id}
-                  className={`flex flex-col rounded-2xl border p-4 transition ${
+                  className={`flex flex-col rounded-2xl border p-4 backdrop-blur-md transition ${
                     isMyTeam
                       ? `${palette.bgClass} ${palette.borderClass}`
-                      : "border-white/10 bg-slate-900/60"
+                      : "border-white/[0.12] bg-[#0d0d0f]/85"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -152,10 +152,10 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                             send({ type: "rename_team", teamId: team.id, name: next });
                           }
                         }}
-                        className={`w-full rounded-lg bg-transparent text-base font-bold outline-none focus:bg-white/10 focus:px-2 ${palette.textClass}`}
+                        className={`w-full rounded-lg bg-transparent text-xl font-normal outline-none focus:bg-white/10 focus:px-2 ${palette.textClass}`}
                       />
                     ) : (
-                      <h3 className={`truncate text-base font-bold ${palette.textClass}`}>
+                      <h3 className={`truncate text-xl font-normal ${palette.textClass}`}>
                         {team.name}
                       </h3>
                     )}
@@ -165,7 +165,7 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                         type="button"
                         onClick={() => send({ type: "remove_team", teamId: team.id })}
                         title={t.removeTeam}
-                        className="rounded-lg p-1 text-slate-400 transition hover:bg-white/10 hover:text-rose-400"
+                        className="rounded-lg p-1 text-zinc-500 transition hover:bg-white/10 hover:text-zinc-100"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -174,31 +174,31 @@ export function LobbyView({ state, send }: LobbyViewProps) {
 
                   <ul className="mt-3 min-h-[72px] flex-1 space-y-1.5">
                     {members.length === 0 ? (
-                      <li className="text-xs italic text-slate-500">{t.emptyTeam}</li>
+                      <li className="text-sm italic text-zinc-500">{t.emptyTeam}</li>
                     ) : (
                       members.map((player) => (
                         <li
                           key={player.id}
-                          className="flex items-center justify-between rounded-xl bg-slate-950/50 px-2.5 py-1.5 text-sm"
+                          className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-black/45 px-3 py-1.5 text-base"
                         >
-                          <span className="flex min-w-0 items-center gap-1.5">
+                          <span className="flex min-w-0 items-center gap-2">
                             <span
                               className={`h-2 w-2 shrink-0 rounded-full ${
-                                player.connected ? "bg-emerald-400" : "bg-slate-500"
+                                player.connected ? "bg-zinc-100" : "bg-zinc-600"
                               }`}
                             />
                             <span
-                              className={`truncate font-medium ${
-                                player.id === state.youPlayerId ? "text-white" : "text-slate-200"
+                              className={`truncate font-normal ${
+                                player.id === state.youPlayerId ? "text-white" : "text-zinc-300"
                               }`}
                             >
                               {player.name}
                             </span>
                             {player.isHost && (
-                              <Crown className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                              <Crown className="h-3.5 w-3.5 shrink-0 text-zinc-200" />
                             )}
                             {!player.connected && (
-                              <span className="text-[10px] text-slate-400">
+                              <span className="text-xs text-zinc-500">
                                 ({t.offlineBadge})
                               </span>
                             )}
@@ -210,7 +210,7 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                                 send({ type: "kick_player", playerId: player.id })
                               }
                               title={t.kickPlayer}
-                              className="rounded p-0.5 text-slate-500 hover:text-rose-400"
+                              className="rounded p-0.5 text-zinc-500 hover:text-zinc-100"
                             >
                               <X className="h-3.5 w-3.5" />
                             </button>
@@ -224,10 +224,10 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                     type="button"
                     disabled={isMyTeam}
                     onClick={() => send({ type: "select_team", teamId: team.id })}
-                    className={`mt-3 w-full rounded-xl py-2 text-xs font-semibold transition ${
+                    className={`mt-3 w-full rounded-xl py-2 text-sm font-normal tracking-wide transition ${
                       isMyTeam
                         ? `${palette.badgeClass} cursor-default`
-                        : "border border-white/10 bg-white/5 text-slate-200 hover:bg-white/15"
+                        : "border border-white/15 bg-white/[0.05] text-zinc-200 hover:bg-white/[0.14]"
                     }`}
                   >
                     {isMyTeam ? t.yourTeam : t.joinTeam}
@@ -241,21 +241,21 @@ export function LobbyView({ state, send }: LobbyViewProps) {
         {/* Settings column */}
         <section className="space-y-4 lg:col-span-2">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-              <Settings2 className="h-5 w-5 text-emerald-400" />
+            <h2 className="flex items-center gap-2 text-2xl font-normal text-zinc-50">
+              <Settings2 className="h-5 w-5 text-zinc-300" />
               {t.settingsTitle}
             </h2>
             {!isHost && (
-              <span className="text-[11px] text-slate-400">{t.hostEditsHint}</span>
+              <span className="text-xs text-zinc-500">{t.hostEditsHint}</span>
             )}
           </div>
 
-          <div className="space-y-5 rounded-3xl border border-white/10 bg-slate-900/70 p-5">
+          <div className="space-y-5 rounded-3xl border border-white/[0.12] bg-[#0d0d0f]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-md">
             {/* Turn duration */}
             <div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium text-slate-200">{t.turnDuration}</span>
-                <span className="font-bold tabular-nums text-indigo-300">
+              <div className="flex items-center justify-between text-base">
+                <span className="font-normal text-zinc-200">{t.turnDuration}</span>
+                <span className="font-normal tabular-nums text-zinc-100">
                   {state.settings.turnDurationSec} {t.secondsShort}
                 </span>
               </div>
@@ -269,7 +269,7 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                 onChange={(e) =>
                   updateSettings({ turnDurationSec: Number(e.target.value) })
                 }
-                className="mt-2 w-full cursor-pointer disabled:opacity-50"
+                className="mt-2 w-full cursor-pointer disabled:opacity-40"
               />
               <div className="mt-2 grid grid-cols-4 gap-1.5">
                 {TURN_DURATION_PRESETS.map((sec) => (
@@ -278,10 +278,10 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                     type="button"
                     disabled={!isHost}
                     onClick={() => updateSettings({ turnDurationSec: sec })}
-                    className={`rounded-lg py-1 text-xs font-semibold transition disabled:opacity-60 ${
+                    className={`rounded-lg border py-1 text-sm font-normal transition disabled:opacity-50 ${
                       state.settings.turnDurationSec === sec
-                        ? "bg-indigo-500 text-white"
-                        : "bg-white/5 text-slate-300 hover:bg-white/10"
+                        ? "border-zinc-100 bg-zinc-100 text-zinc-950"
+                        : "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.1]"
                     }`}
                   >
                     {sec}s
@@ -292,9 +292,9 @@ export function LobbyView({ state, send }: LobbyViewProps) {
 
             {/* Target score */}
             <div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium text-slate-200">{t.targetScore}</span>
-                <span className="font-bold tabular-nums text-emerald-300">
+              <div className="flex items-center justify-between text-base">
+                <span className="font-normal text-zinc-200">{t.targetScore}</span>
+                <span className="font-normal tabular-nums text-zinc-100">
                   {state.settings.targetScore} {t.pointsShort}
                 </span>
               </div>
@@ -308,7 +308,7 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                 onChange={(e) =>
                   updateSettings({ targetScore: Number(e.target.value) })
                 }
-                className="mt-2 w-full cursor-pointer disabled:opacity-50"
+                className="mt-2 w-full cursor-pointer disabled:opacity-40"
               />
               <div className="mt-2 grid grid-cols-4 gap-1.5">
                 {TARGET_SCORE_PRESETS.map((pts) => (
@@ -317,10 +317,10 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                     type="button"
                     disabled={!isHost}
                     onClick={() => updateSettings({ targetScore: pts })}
-                    className={`rounded-lg py-1 text-xs font-semibold transition disabled:opacity-60 ${
+                    className={`rounded-lg border py-1 text-sm font-normal transition disabled:opacity-50 ${
                       state.settings.targetScore === pts
-                        ? "bg-emerald-500 text-slate-950"
-                        : "bg-white/5 text-slate-300 hover:bg-white/10"
+                        ? "border-zinc-100 bg-zinc-100 text-zinc-950"
+                        : "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.1]"
                     }`}
                   >
                     {pts}
@@ -331,7 +331,7 @@ export function LobbyView({ state, send }: LobbyViewProps) {
 
             {/* Skip penalty */}
             <div>
-              <span className="text-sm font-medium text-slate-200">{t.skipPenalty}</span>
+              <span className="text-base font-normal text-zinc-200">{t.skipPenalty}</span>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {([0, -1] as const).map((val) => (
                   <button
@@ -339,10 +339,10 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                     type="button"
                     disabled={!isHost}
                     onClick={() => updateSettings({ skipPenalty: val })}
-                    className={`rounded-xl py-2 text-xs font-semibold transition disabled:opacity-60 ${
+                    className={`rounded-xl border py-2 text-sm font-normal transition disabled:opacity-50 ${
                       state.settings.skipPenalty === val
-                        ? "bg-amber-500 text-slate-950"
-                        : "bg-white/5 text-slate-300 hover:bg-white/10"
+                        ? "border-zinc-100 bg-zinc-100 text-zinc-950"
+                        : "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.1]"
                     }`}
                   >
                     {val === -1 ? t.skipPenaltyMinusOne : t.skipPenaltyZero}
@@ -353,21 +353,21 @@ export function LobbyView({ state, send }: LobbyViewProps) {
 
             {/* Dictionary language (independent from UI language) */}
             <div>
-              <span className="text-sm font-medium text-slate-200">{t.wordLanguage}</span>
+              <span className="text-base font-normal text-zinc-200">{t.wordLanguage}</span>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   disabled={!isHost}
                   onClick={() => updateSettings({ wordLanguage: "ru" })}
-                  className={`rounded-xl py-2 text-xs font-semibold transition disabled:opacity-60 ${
+                  className={`rounded-xl border py-2 text-sm font-normal transition disabled:opacity-50 ${
                     state.settings.wordLanguage === "ru"
-                      ? "bg-indigo-500 text-white"
-                      : "bg-white/5 text-slate-300 hover:bg-white/10"
+                      ? "border-zinc-100 bg-zinc-100 text-zinc-950"
+                      : "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.1]"
                   }`}
                 >
-                  🇷🇺 {t.wordLangRu}
+                  RU · {t.wordLangRu}
                   {state.wordCounts.ru > 0 && (
-                    <span className="ml-1 opacity-75">
+                    <span className="ml-1 opacity-70">
                       ({Math.round(state.wordCounts.ru / 1000)}k)
                     </span>
                   )}
@@ -376,15 +376,15 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                   type="button"
                   disabled={!isHost}
                   onClick={() => updateSettings({ wordLanguage: "en" })}
-                  className={`rounded-xl py-2 text-xs font-semibold transition disabled:opacity-60 ${
+                  className={`rounded-xl border py-2 text-sm font-normal transition disabled:opacity-50 ${
                     state.settings.wordLanguage === "en"
-                      ? "bg-indigo-500 text-white"
-                      : "bg-white/5 text-slate-300 hover:bg-white/10"
+                      ? "border-zinc-100 bg-zinc-100 text-zinc-950"
+                      : "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.1]"
                   }`}
                 >
-                  🇬🇧 {t.wordLangEn}
+                  EN · {t.wordLangEn}
                   {state.wordCounts.en > 0 && (
-                    <span className="ml-1 opacity-75">
+                    <span className="ml-1 opacity-70">
                       ({Math.round(state.wordCounts.en / 1000)}k)
                     </span>
                   )}
@@ -394,7 +394,7 @@ export function LobbyView({ state, send }: LobbyViewProps) {
 
             {/* Difficulty */}
             <div>
-              <span className="text-sm font-medium text-slate-200">{t.difficulty}</span>
+              <span className="text-base font-normal text-zinc-200">{t.difficulty}</span>
               <div className="mt-2 grid grid-cols-4 gap-1.5">
                 {(
                   [
@@ -409,10 +409,10 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                     type="button"
                     disabled={!isHost}
                     onClick={() => updateSettings({ difficulty: key })}
-                    className={`rounded-lg py-1.5 text-[11px] font-semibold transition disabled:opacity-60 ${
+                    className={`rounded-lg border py-1.5 text-sm font-normal transition disabled:opacity-50 ${
                       state.settings.difficulty === key
-                        ? "bg-violet-500 text-white"
-                        : "bg-white/5 text-slate-300 hover:bg-white/10"
+                        ? "border-zinc-100 bg-zinc-100 text-zinc-950"
+                        : "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.1]"
                     }`}
                   >
                     {label}
@@ -427,17 +427,17 @@ export function LobbyView({ state, send }: LobbyViewProps) {
                   type="button"
                   disabled={!validation.ok}
                   onClick={() => send({ type: "start_game" })}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-600 py-3.5 text-base font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-100 py-3.5 text-lg font-normal tracking-wide text-zinc-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <Play className="h-5 w-5 fill-current" />
                   {t.startGame}
                 </button>
                 {!validation.ok && (
-                  <p className="mt-2 text-center text-xs text-rose-300">{t.needTwoTeams}</p>
+                  <p className="mt-2 text-center text-sm text-zinc-400">{t.needTwoTeams}</p>
                 )}
               </div>
             ) : (
-              <p className="pt-2 text-center text-xs text-slate-400">
+              <p className="pt-2 text-center text-sm text-zinc-400">
                 {t.waitingHostStart}
               </p>
             )}

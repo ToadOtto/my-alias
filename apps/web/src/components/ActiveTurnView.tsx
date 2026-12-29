@@ -104,34 +104,34 @@ export function ActiveTurnView({
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-5">
       {/* Timer Header */}
-      <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-4 shadow-xl">
+      <div className="rounded-3xl border border-white/[0.12] bg-[#0d0d0f]/90 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-md">
         <div className="flex items-center justify-between">
-          <span className={`text-sm font-bold ${palette.textClass}`}>
+          <span className={`text-lg font-normal ${palette.textClass}`}>
             {team?.name}
           </span>
           <div
-            className={`flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-2xl font-black tabular-nums transition ${
+            className={`flex items-center gap-1.5 rounded-full px-4 py-1 text-3xl font-normal tabular-nums transition ${
               isUrgent
-                ? "animate-pulse bg-rose-500/20 text-rose-400"
-                : "bg-white/10 text-white"
+                ? "animate-pulse bg-zinc-100 text-zinc-950"
+                : "border border-white/15 bg-white/[0.06] text-white"
             }`}
           >
             <Timer className="h-5 w-5" />
             {remainingSec}
           </div>
-          <div className="flex items-center gap-2 text-xs font-bold tabular-nums">
-            <span className="rounded-lg bg-emerald-500/20 px-2 py-1 text-emerald-300">
+          <div className="flex items-center gap-2 text-sm font-normal tabular-nums">
+            <span className="rounded-lg bg-white/15 px-2.5 py-1 text-zinc-50">
               +{turn.scoredCount}
             </span>
-            <span className="rounded-lg bg-rose-500/20 px-2 py-1 text-rose-300">
+            <span className="rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1 text-zinc-400">
               {turn.skippedCount > 0 ? `−${turn.skippedCount}` : "0"}
             </span>
           </div>
         </div>
-        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/10">
+        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
           <div
             className={`h-full rounded-full transition-all duration-100 ${
-              isUrgent ? "bg-rose-500" : palette.barClass
+              isUrgent ? "bg-white" : palette.barClass
             }`}
             style={{ width: `${progressPct}%` }}
           />
@@ -143,12 +143,12 @@ export function ActiveTurnView({
         <>
           <div
             key={turn.currentWord?.id ?? "empty"}
-            className="animate-pop-in flex min-h-[210px] flex-col items-center justify-center rounded-3xl border border-white/15 bg-gradient-to-br from-slate-800 to-slate-900 p-8 text-center shadow-2xl"
+            className="animate-pop-in flex min-h-[220px] flex-col items-center justify-center rounded-3xl border border-white/20 bg-[#0b0b0d]/95 p-8 text-center shadow-[0_30px_90px_rgba(0,0,0,0.85)] backdrop-blur-md"
           >
-            <span className="mb-3 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-slate-300">
+            <span className="mb-3 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 text-xs font-normal uppercase tracking-[0.2em] text-zinc-400">
               {state.settings.wordLanguage}
             </span>
-            <p className="break-words text-4xl font-black tracking-tight text-white sm:text-5xl">
+            <p className="break-words text-5xl font-normal tracking-tight text-white sm:text-6xl">
               {turn.currentWord?.word ?? "…"}
             </p>
           </div>
@@ -158,13 +158,13 @@ export function ActiveTurnView({
               type="button"
               disabled={!turn.currentWord || remainingMs <= 0}
               onClick={() => handleAction("skipped")}
-              className="flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-3xl border border-amber-400/40 bg-gradient-to-b from-amber-500/90 to-orange-600/90 p-5 text-slate-950 shadow-xl shadow-orange-500/20 transition hover:brightness-110 active:scale-95 disabled:opacity-50"
+              className="flex min-h-[124px] flex-col items-center justify-center gap-2 rounded-3xl border border-white/25 bg-[#121215]/95 p-5 text-zinc-200 shadow-xl shadow-black/50 backdrop-blur-md transition hover:border-white/45 hover:bg-white/[0.08] active:scale-95 disabled:opacity-40"
             >
-              <SkipForward className="h-9 w-9 stroke-[2.5]" />
-              <span className="text-2xl font-black tracking-tight">
+              <SkipForward className="h-9 w-9 stroke-[1.75]" />
+              <span className="text-3xl font-normal tracking-wide">
                 {t.skipButton}
               </span>
-              <span className="rounded-full bg-black/15 px-2.5 py-0.5 text-xs font-bold">
+              <span className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-xs font-normal text-zinc-300">
                 {state.settings.skipPenalty === -1 ? "−1" : "0"}
               </span>
             </button>
@@ -173,37 +173,37 @@ export function ActiveTurnView({
               type="button"
               disabled={!turn.currentWord || remainingMs <= 0}
               onClick={() => handleAction("scored")}
-              className="flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-3xl border border-emerald-300/50 bg-gradient-to-b from-emerald-400 to-emerald-600 p-5 text-slate-950 shadow-xl shadow-emerald-500/25 transition hover:brightness-110 active:scale-95 disabled:opacity-50"
+              className="flex min-h-[124px] flex-col items-center justify-center gap-2 rounded-3xl border border-white bg-zinc-100 p-5 text-zinc-950 shadow-xl shadow-black/50 transition hover:bg-white active:scale-95 disabled:opacity-40"
             >
-              <Check className="h-9 w-9 stroke-[3]" />
-              <span className="text-2xl font-black tracking-tight">
+              <Check className="h-9 w-9 stroke-[2.25]" />
+              <span className="text-3xl font-normal tracking-wide">
                 {t.correctButton}
               </span>
-              <span className="rounded-full bg-black/15 px-2.5 py-0.5 text-xs font-bold">
+              <span className="rounded-full bg-black/10 px-2.5 py-0.5 text-xs font-normal text-zinc-900">
                 +1
               </span>
             </button>
           </div>
 
-          <p className="text-center text-xs text-slate-500">{t.hotkeysHint}</p>
+          <p className="text-center text-sm text-zinc-500">{t.hotkeysHint}</p>
         </>
       ) : (
         /* Guesser / Opponent view (word is hidden server-side) */
         <div
-          className={`flex min-h-[260px] flex-col items-center justify-center rounded-3xl border p-8 text-center shadow-2xl ${palette.bgClass} ${palette.borderClass}`}
+          className={`flex min-h-[260px] flex-col items-center justify-center rounded-3xl border bg-[#0d0d0f]/90 p-8 text-center shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-md ${palette.borderClass}`}
         >
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-950/60">
-            <EyeOff className="h-7 w-7 text-slate-300" />
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-black/50">
+            <EyeOff className="h-7 w-7 text-zinc-300" />
           </div>
-          <h2 className="text-2xl font-black text-white">
+          <h2 className="text-3xl font-normal text-white">
             {isMyTeam ? t.youGuessTitle : t.opponentTurnTitle}
           </h2>
-          <p className="mt-2 max-w-sm text-sm text-slate-300">
+          <p className="mt-2 max-w-sm text-base text-zinc-400">
             {isMyTeam ? t.youGuessHint : t.opponentTurnHint}
           </p>
-          <div className="mt-6 flex items-center gap-4 rounded-2xl bg-slate-950/50 px-6 py-3 text-sm font-semibold text-slate-200">
+          <div className="mt-6 flex items-center gap-4 rounded-2xl border border-white/10 bg-black/45 px-6 py-3 text-base font-normal text-zinc-300">
             <span>{t.wordsPlayedLabel}:</span>
-            <span className="text-2xl font-black tabular-nums text-white">
+            <span className="text-3xl font-normal tabular-nums text-white">
               {turn.words.length}
             </span>
           </div>

@@ -28,23 +28,23 @@ export function ReviewTurnView({ state, send }: ReviewTurnViewProps) {
 
   return (
     <div className="mx-auto max-w-xl space-y-5">
-      <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-2xl">
+      <div className="rounded-3xl border border-white/[0.12] bg-[#0d0d0f]/90 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-md">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className={`text-xs font-bold uppercase tracking-wider ${palette.textClass}`}>
+            <p className={`text-sm font-normal uppercase tracking-[0.16em] ${palette.textClass}`}>
               {team?.name}
             </p>
-            <h2 className="text-2xl font-black text-white">{t.reviewTitle}</h2>
+            <h2 className="text-3xl font-normal text-white">{t.reviewTitle}</h2>
           </div>
-          <div className="rounded-2xl bg-slate-950/70 px-4 py-2 text-right">
-            <p className="text-[11px] font-medium text-slate-400">{t.turnTotalDelta}</p>
+          <div className="rounded-2xl border border-white/10 bg-black/50 px-4 py-2 text-right">
+            <p className="text-xs font-normal text-zinc-400">{t.turnTotalDelta}</p>
             <p
-              className={`text-2xl font-black tabular-nums ${
+              className={`text-3xl font-normal tabular-nums ${
                 delta > 0
-                  ? "text-emerald-400"
+                  ? "text-white"
                   : delta < 0
-                    ? "text-rose-400"
-                    : "text-slate-200"
+                    ? "text-zinc-500"
+                    : "text-zinc-300"
               }`}
             >
               {delta > 0 ? `+${delta}` : delta}
@@ -52,13 +52,13 @@ export function ReviewTurnView({ state, send }: ReviewTurnViewProps) {
           </div>
         </div>
 
-        <p className="mt-2 text-xs text-slate-400">
+        <p className="mt-2 text-sm text-zinc-400">
           {canEdit ? t.reviewSubtitleEditable : t.reviewSubtitleReadonly}
         </p>
 
         <div className="mt-5 max-h-[50vh] space-y-2 overflow-y-auto pr-1">
           {turn.words.length === 0 ? (
-            <p className="rounded-2xl bg-slate-950/40 p-6 text-center text-sm text-slate-400">
+            <p className="rounded-2xl border border-white/10 bg-black/45 p-6 text-center text-base text-zinc-400">
               {t.noWordsPlayed}
             </p>
           ) : (
@@ -72,16 +72,18 @@ export function ReviewTurnView({ state, send }: ReviewTurnViewProps) {
                   onClick={() => send({ type: "toggle_review_word", index: idx })}
                   className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left transition ${
                     isScored
-                      ? "border-emerald-400/30 bg-emerald-500/10 hover:bg-emerald-500/20"
-                      : "border-amber-400/30 bg-amber-500/10 hover:bg-amber-500/20"
-                  } disabled:cursor-default disabled:hover:bg-opacity-100`}
+                      ? "border-white/30 bg-white/[0.09] hover:bg-white/[0.14]"
+                      : "border-white/10 bg-white/[0.02] hover:bg-white/[0.06]"
+                  } disabled:cursor-default`}
                 >
-                  <span className="text-base font-bold text-white">{entry.word}</span>
+                  <span className={`text-xl font-normal ${isScored ? "text-white" : "text-zinc-400"}`}>
+                    {entry.word}
+                  </span>
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
+                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-normal ${
                       isScored
-                        ? "bg-emerald-500/25 text-emerald-200"
-                        : "bg-amber-500/25 text-amber-200"
+                        ? "bg-zinc-100 text-zinc-950"
+                        : "border border-white/15 text-zinc-400"
                     }`}
                   >
                     {isScored ? (
@@ -107,13 +109,13 @@ export function ReviewTurnView({ state, send }: ReviewTurnViewProps) {
             <button
               type="button"
               onClick={() => send({ type: "confirm_turn" })}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-600 py-3.5 text-base font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110 active:scale-[0.99]"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-100 py-3.5 text-lg font-normal tracking-wide text-zinc-950 transition hover:bg-white active:scale-[0.99]"
             >
               {t.confirmTurn}
               <ArrowRight className="h-5 w-5" />
             </button>
           ) : (
-            <div className="rounded-2xl bg-slate-950/40 py-3.5 text-center text-sm text-slate-400">
+            <div className="rounded-2xl border border-white/10 bg-black/45 py-3.5 text-center text-base text-zinc-400">
               {t.waitingConfirm}
             </div>
           )}

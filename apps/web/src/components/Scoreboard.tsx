@@ -27,12 +27,12 @@ export function Scoreboard({
 
   return (
     <div className="w-full space-y-2.5">
-      <div className="flex items-center justify-between text-xs font-medium text-slate-400">
+      <div className="flex items-center justify-between text-sm font-normal tracking-wide text-zinc-400">
         <span>
           {round ? `${t.roundLabel} ${round}` : t.teamsTitle}
         </span>
         <span>
-          {t.targetLabel}: <span className="font-semibold text-slate-200">{targetScore} {t.pointsShort}</span>
+          {t.targetLabel}: <span className="text-zinc-100">{targetScore} {t.pointsShort}</span>
         </span>
       </div>
 
@@ -45,17 +45,17 @@ export function Scoreboard({
           return (
             <div
               key={team.id}
-              className={`rounded-2xl border p-3 transition ${
+              className={`rounded-2xl border p-3 backdrop-blur-md transition ${
                 isActive
-                  ? `${palette.bgClass} ${palette.borderClass} ring-1 ring-white/20`
-                  : "border-white/10 bg-white/5"
+                  ? `${palette.bgClass} ${palette.borderClass} ring-1 ring-white/25`
+                  : "border-white/10 bg-[#0d0d0f]/85"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className={`truncate text-xs font-semibold ${palette.textClass}`}>
+                <span className={`truncate text-base font-normal ${palette.textClass}`}>
                   {team.name}
                 </span>
-                <span className="text-lg font-extrabold tabular-nums text-white">
+                <span className="text-2xl font-normal tabular-nums text-white">
                   {team.score}
                 </span>
               </div>

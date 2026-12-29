@@ -21,16 +21,16 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-slate-950/75 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#080809]/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
         <Link
           href="/"
-          className="flex items-center gap-2 font-bold tracking-tight text-white hover:opacity-90 transition"
+          className="flex items-center gap-2.5 font-normal tracking-wide text-zinc-50 transition hover:opacity-85"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/25">
-            <Sparkles className="h-4 w-4 text-white" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/20 bg-white/[0.06] text-zinc-100">
+            <Sparkles className="h-4 w-4 text-zinc-100" />
           </span>
-          <span className="text-lg">{t.appName}</span>
+          <span className="text-2xl leading-none">{t.appName}</span>
         </Link>
 
         <div className="flex items-center gap-2">
@@ -39,19 +39,19 @@ export function Navbar() {
             onClick={toggleSound}
             title={muted ? t.soundOff : t.soundOn}
             aria-label={muted ? t.soundOff : t.soundOn}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:bg-white/10"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.05] text-zinc-200 transition hover:bg-white/[0.1]"
           >
-            {muted ? <VolumeX className="h-4 w-4 text-slate-400" /> : <Volume2 className="h-4 w-4 text-emerald-400" />}
+            {muted ? <VolumeX className="h-4 w-4 text-zinc-500" /> : <Volume2 className="h-4 w-4 text-zinc-100" />}
           </button>
 
-          <div className="flex rounded-xl border border-white/10 bg-white/5 p-0.5 text-xs font-semibold">
+          <div className="flex rounded-xl border border-white/[0.12] bg-white/[0.05] p-0.5 text-sm font-normal tracking-wider">
             <button
               type="button"
               onClick={() => setLocale("ru")}
-              className={`rounded-lg px-2.5 py-1.5 transition ${
+              className={`rounded-lg px-2.5 py-1 transition ${
                 locale === "ru"
-                  ? "bg-indigo-500 text-white shadow"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-zinc-100 text-zinc-950"
+                  : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
               RU
@@ -59,10 +59,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setLocale("en")}
-              className={`rounded-lg px-2.5 py-1.5 transition ${
+              className={`rounded-lg px-2.5 py-1 transition ${
                 locale === "en"
-                  ? "bg-indigo-500 text-white shadow"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-zinc-100 text-zinc-950"
+                  : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
               EN

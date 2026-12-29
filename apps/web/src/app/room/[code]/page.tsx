@@ -63,7 +63,7 @@ export default function RoomPage() {
   if (!hydrated) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-400" />
+        <Loader2 className="h-8 w-8 animate-spin text-zinc-300" />
       </div>
     );
   }
@@ -72,14 +72,14 @@ export default function RoomPage() {
   if (!joinedName) {
     return (
       <div className="mx-auto max-w-sm space-y-5 pt-8">
-        <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-2xl">
-          <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-400">
+        <div className="rounded-3xl border border-white/[0.12] bg-[#0d0d0f]/90 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-md">
+          <p className="text-center text-xs font-normal uppercase tracking-[0.2em] text-zinc-400">
             {t.roomCode}
           </p>
-          <p className="mt-1 text-center font-mono text-4xl font-black tracking-[0.2em] text-white">
+          <p className="mt-1 text-center text-5xl font-normal tracking-[0.22em] text-zinc-50">
             {code}
           </p>
-          <h1 className="mt-4 text-center text-lg font-bold text-slate-200">
+          <h1 className="mt-4 text-center text-xl font-normal text-zinc-200">
             {t.joinRoomTitle}
           </h1>
 
@@ -91,11 +91,11 @@ export default function RoomPage() {
               onChange={(e) => setNameInput(e.target.value)}
               maxLength={MAX_NAME_LENGTH}
               placeholder={t.namePlaceholder}
-              className="w-full rounded-2xl border border-white/15 bg-slate-950/70 px-4 py-3 text-base text-white outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30"
+              className="w-full rounded-2xl border border-white/15 bg-[#070708]/90 px-4 py-3 text-lg text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-white/60 focus:ring-2 focus:ring-white/15"
             />
             <button
               type="submit"
-              className="w-full rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-600 py-3.5 text-base font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110"
+              className="w-full rounded-2xl bg-zinc-100 py-3.5 text-lg font-normal text-zinc-950 transition hover:bg-white"
             >
               {t.enterAndJoin}
             </button>
@@ -103,7 +103,7 @@ export default function RoomPage() {
 
           <Link
             href="/"
-            className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-400 hover:text-white"
+            className="mt-4 flex items-center justify-center gap-1.5 text-sm text-zinc-400 transition hover:text-zinc-100"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t.backHome}
@@ -116,22 +116,22 @@ export default function RoomPage() {
   return (
     <div className="space-y-4">
       {/* Status & Error bar */}
-      <div className="flex items-center justify-between text-xs">
+      <div className="flex items-center justify-between text-sm">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-slate-400 transition hover:text-white"
+          className="inline-flex items-center gap-1.5 text-zinc-400 transition hover:text-zinc-100"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t.backHome}
         </Link>
 
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium ${
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-normal tracking-wide ${
             status === "connected"
-              ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-300"
+              ? "border-white/25 bg-white/[0.08] text-zinc-100"
               : status === "connecting"
-                ? "border-amber-400/30 bg-amber-500/10 text-amber-300"
-                : "border-rose-400/30 bg-rose-500/10 text-rose-300"
+                ? "border-white/15 bg-white/[0.04] text-zinc-300"
+                : "border-white/10 bg-black/50 text-zinc-500"
           }`}
         >
           {status === "connected" ? (
@@ -148,15 +148,15 @@ export default function RoomPage() {
       </div>
 
       {lastError && (
-        <div className="flex items-center justify-between gap-2 rounded-2xl border border-rose-400/30 bg-rose-500/10 px-4 py-2.5 text-sm text-rose-200">
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/25 bg-white/[0.07] px-4 py-2.5 text-sm text-zinc-100 backdrop-blur-md">
           <span className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-zinc-200" />
             {t.errors[lastError.code] ?? lastError.message}
           </span>
           <button
             type="button"
             onClick={clearError}
-            className="text-xs font-semibold text-rose-300 hover:text-white"
+            className="text-xs font-normal text-zinc-400 hover:text-white"
           >
             ✕
           </button>
@@ -164,9 +164,9 @@ export default function RoomPage() {
       )}
 
       {!state ? (
-        <div className="flex min-h-[45vh] flex-col items-center justify-center gap-3 text-slate-400">
-          <Loader2 className="h-8 w-8 animate-spin text-indigo-400" />
-          <p className="text-sm">{t.connecting}</p>
+        <div className="flex min-h-[45vh] flex-col items-center justify-center gap-3 text-zinc-400">
+          <Loader2 className="h-8 w-8 animate-spin text-zinc-300" />
+          <p className="text-base">{t.connecting}</p>
         </div>
       ) : state.phase === "lobby" ? (
         <LobbyView state={state} send={send} />

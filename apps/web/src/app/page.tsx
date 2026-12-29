@@ -84,26 +84,26 @@ export default function HomePage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-center gap-8">
       {/* Hero */}
-      <div className="text-center space-y-2 pt-2">
-        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-1 text-xs font-semibold text-indigo-200">
-          <Users className="h-3.5 w-3.5" />
+      <div className="space-y-3 pt-2 text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-1 text-xs font-normal uppercase tracking-[0.14em] text-zinc-300">
+          <Users className="h-3.5 w-3.5 text-zinc-300" />
           {t.tagline}
         </div>
-        <h1 className="inline-block bg-gradient-to-br from-white via-slate-100 to-indigo-300 bg-clip-text pb-2 text-5xl font-black leading-[1.15] tracking-tight text-transparent sm:text-6xl">
+        <h1 className="block pb-1 text-6xl font-normal leading-[1.08] tracking-tight text-zinc-50 sm:text-7xl">
           {t.appName}
         </h1>
-        <p className="mx-auto max-w-xl text-sm text-slate-300 sm:text-base">
+        <p className="mx-auto max-w-xl text-base text-zinc-400 sm:text-lg">
           {t.homeSubtitle}
         </p>
 
         {wordCounts && (wordCounts.ru > 0 || wordCounts.en > 0) && (
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-semibold text-slate-300">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-emerald-200">
-              <BookOpen className="h-3.5 w-3.5" />
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-sm font-normal text-zinc-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-zinc-300">
+              <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
               RU: {wordCounts.ru.toLocaleString()} {t.wordsCountUnit}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-indigo-200">
-              <BookOpen className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-zinc-300">
+              <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
               EN: {wordCounts.en.toLocaleString()} {t.wordsCountUnit}
             </span>
           </div>
@@ -111,10 +111,10 @@ export default function HomePage() {
       </div>
 
       {/* Main Card */}
-      <div className="w-full max-w-md space-y-5 rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-2xl backdrop-blur">
+      <div className="w-full max-w-md space-y-5 rounded-3xl border border-white/[0.12] bg-[#0d0d0f]/90 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-md sm:p-7">
         <form onSubmit={handleCreate} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <label className="mb-1.5 block text-xs font-normal uppercase tracking-[0.16em] text-zinc-400">
               {t.yourName}
             </label>
             <input
@@ -123,14 +123,14 @@ export default function HomePage() {
               onChange={(e) => setName(e.target.value)}
               maxLength={MAX_NAME_LENGTH}
               placeholder={t.namePlaceholder}
-              className="w-full rounded-2xl border border-white/15 bg-slate-950/70 px-4 py-3 text-base font-medium text-white outline-none placeholder:text-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30"
+              className="w-full rounded-2xl border border-white/15 bg-[#070708]/90 px-4 py-3 text-lg font-normal text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-white/60 focus:ring-2 focus:ring-white/15"
             />
           </div>
 
           <button
             type="submit"
             disabled={creating}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-600 py-3.5 text-base font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-100 py-3.5 text-lg font-normal tracking-wide text-zinc-950 transition hover:bg-white active:scale-[0.99] disabled:opacity-60"
           >
             <Plus className="h-5 w-5" />
             {creating ? t.creating : t.createRoom}
@@ -139,7 +139,7 @@ export default function HomePage() {
 
         <div className="relative flex items-center py-1">
           <div className="flex-grow border-t border-white/10" />
-          <span className="mx-3 text-xs font-medium text-slate-500">{t.orJoin}</span>
+          <span className="mx-3 text-sm font-normal text-zinc-500">{t.orJoin}</span>
           <div className="flex-grow border-t border-white/10" />
         </div>
 
@@ -150,11 +150,11 @@ export default function HomePage() {
             onChange={(e) => setJoinCode(normalizeRoomCode(e.target.value).slice(0, 4))}
             placeholder={t.roomCodePlaceholder}
             maxLength={4}
-            className="w-full rounded-2xl border border-white/15 bg-slate-950/70 px-4 py-3 text-center font-mono text-lg font-black uppercase tracking-[0.25em] text-white outline-none placeholder:text-slate-600 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/30"
+            className="w-full rounded-2xl border border-white/15 bg-[#070708]/90 px-4 py-3 text-center text-xl font-normal uppercase tracking-[0.28em] text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-white/60 focus:ring-2 focus:ring-white/15"
           />
           <button
             type="submit"
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 active:scale-95"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-2xl border border-white/25 bg-white/[0.1] px-5 py-3 text-base font-normal text-zinc-50 transition hover:bg-white/[0.18] active:scale-95"
           >
             {t.joinRoom}
             <ArrowRight className="h-4 w-4" />
@@ -162,7 +162,7 @@ export default function HomePage() {
         </form>
 
         {error && (
-          <p className="rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-center text-xs font-medium text-rose-200">
+          <p className="rounded-xl border border-white/25 bg-white/[0.07] px-3 py-2 text-center text-sm font-normal text-zinc-200">
             {error}
           </p>
         )}
@@ -170,35 +170,35 @@ export default function HomePage() {
         <div className="border-t border-white/10 pt-4">
           <Link
             href="/local"
-            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-left transition hover:bg-amber-500/20"
+            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-left transition hover:border-white/30 hover:bg-white/[0.09]"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-zinc-200">
                 <Smartphone className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-bold text-white">{t.localModeButton}</p>
-                <p className="text-xs text-amber-200/80">{t.localModeSubtitle}</p>
+                <p className="text-base font-normal text-zinc-50">{t.localModeButton}</p>
+                <p className="text-sm text-zinc-400">{t.localModeSubtitle}</p>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 shrink-0 text-amber-300" />
+            <ArrowRight className="h-4 w-4 shrink-0 text-zinc-400" />
           </Link>
         </div>
       </div>
 
       {/* Rules strip */}
-      <div className="w-full rounded-3xl border border-white/10 bg-slate-900/50 p-5">
-        <h2 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-300">
-          <Zap className="h-4 w-4 text-amber-400" />
+      <div className="w-full rounded-3xl border border-white/10 bg-[#0d0d0f]/75 p-5 backdrop-blur-md">
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-normal uppercase tracking-[0.16em] text-zinc-300">
+          <Zap className="h-4 w-4 text-zinc-300" />
           {t.rulesTitle}
         </h2>
         <div className="grid gap-2.5 sm:grid-cols-2">
           {t.rules.map((rule, idx) => (
             <div
               key={idx}
-              className="flex items-start gap-2.5 rounded-2xl bg-white/5 p-3 text-xs text-slate-300"
+              className="flex items-start gap-2.5 rounded-2xl border border-white/[0.06] bg-white/[0.03] p-3 text-sm text-zinc-300"
             >
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/25 text-[11px] font-bold text-indigo-300">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-xs font-normal text-zinc-200">
                 {idx + 1}
               </span>
               <span>{rule}</span>
